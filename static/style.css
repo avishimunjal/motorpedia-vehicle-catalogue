@@ -1,0 +1,451 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Poppins", Arial, sans-serif;
+    background: #eef2f7;
+    color: #1f2937;
+}
+
+/* ==========================================
+   WEBSITE UI (HOME PAGE)
+========================================== */
+
+body.web-page {
+    height: 100vh;
+    background: linear-gradient(135deg, #ffffff, #f7f9fc);
+}
+
+/* HEADER */
+.web-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 30px;
+    background: white;
+    z-index: 1000;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.web-logo {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #111;
+}
+
+.web-header img {
+    height: 60px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+/* MAIN LAYOUT */
+.web-container {
+    display: flex;
+    height: 100vh;
+    padding-top: 80px;
+}
+
+/* LEFT PANEL */
+.web-left {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* FORM BOX */
+.web-form-box {
+    width: 100%;
+    padding: 30px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.form-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+.web-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* INPUT GROUP */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 14px;
+    color: #111;
+}
+
+/* PRICE ROW */
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* BUTTON */
+.web-btn {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #000408;
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.web-btn:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* RIGHT PANEL */
+.web-right {
+    width: 65%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CAR IMAGE */
+.web-car-image {
+    width: 85%;
+    max-height: 75%;
+    object-fit: contain;
+}
+
+/* ==========================================
+   RESULTS PAGE
+========================================== */
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    border-bottom: 1px solid #eef0f2;
+    background: white;
+}
+
+.results-header h1 {
+    font-size: 1.8rem;
+}
+
+.count {
+    color: #007bff;
+    font-size: 1rem;
+}
+
+.back-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* GRID */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 40px;
+}
+
+/* CARD */
+.car-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+}
+
+/* IMAGE */
+.card-image {
+    position: relative;
+    height: 180px;
+    background: #eaeaea;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BADGE */
+.year-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* CONTENT */
+.card-content {
+    padding: 15px;
+}
+
+.car-name {
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+.car-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.specs-inline {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.spec-item {
+    background: #f1f3f5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* BUTTON */
+.details-btn {
+    width: 100%;
+    padding: 10px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.details-btn:hover {
+    background: #007bff;
+}
+
+/* ==========================================
+   PDF DESIGN FINAL (FIXED)
+========================================== */
+
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #f3f4f6;
+    padding: 12mm;
+    position: relative;
+}
+
+/* HEADER */
+.top-header {
+    background: #1f3b6d;
+    color: white;
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header-logo img {
+    width: 120px;
+    background: white;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+/* CONTENT */
+.content {
+    display: flex;
+    gap: 25px; /* spacing between image & info */
+    margin-top: 20px;
+}
+
+.left { width: 60%; }
+.right { width: 40%; }
+
+/* ==========================================
+   🔥 DOUBLE BORDER MAIN IMAGE
+========================================== */
+
+.main-img {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    border: 6px solid #e5e7eb; /* outer */
+    outline: 2px solid #cbd5e1; /* inner */
+}
+
+/* ==========================================
+   🔥 SPEC BOXES (KEEP SAME CLASS)
+========================================== */
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.spec-card {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.spec-label {
+    background: #e5e7eb;
+    font-size: 11px;
+    padding: 6px;
+    text-align: center;
+    color: #374151;
+}
+
+.spec-value {
+    text-align: center;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ==========================================
+   🔥 ZEBRA TABLE
+========================================== */
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.details-table tr:nth-of-type(odd) {
+    background: #ffffff;
+}
+
+.details-table tr:nth-of-type(even) {
+    background: #f0f8ff;
+}
+
+.details-table td {
+    padding: 10px;
+    font-size: 13px;
+}
+
+.details-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.details-table td:last-child {
+    text-align: right;
+}
+
+/* ==========================================
+   PAGE 2 (UNCHANGED)
+========================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.image-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #dce3ec;
+    padding: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    width: 100%;
+}
+
+.image-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    display: block;
+}
+
+.image-caption {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #475569;
+    font-weight: 500;
+}
+
+/* FOOTER */
+.footer {
+    position: absolute;
+    bottom: 8mm;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+}

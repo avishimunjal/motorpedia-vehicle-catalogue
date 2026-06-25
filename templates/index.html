@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MotorPedia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="web-page">
+
+    <!-- HEADER -->
+    <div class="web-header">
+        <div class="web-logo">MotorPedia</div>
+        <img src="{{ url_for('static', filename='logo.png') }}">
+    </div>
+
+    <!-- MAIN -->
+    <div class="web-container">
+
+        <!-- LEFT -->
+        <div class="web-left">
+
+            <div class="web-form-box">
+
+                <h2 class="form-title">Find Your Car</h2>
+
+                <form action="/search" method="POST" class="web-form">
+
+                    <!-- BRAND -->
+                    <div class="input-group">
+                        <i class="fa fa-car"></i>
+                        <input type="text" name="make" placeholder="Select Brand">
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="input-row">
+                        <div class="input-group">
+                            <i class="fa fa-rupee-sign"></i>
+                            <input type="number" name="min_price" placeholder="Min Price">
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fa fa-rupee-sign"></i>
+                            <input type="number" name="max_price" placeholder="Max Price">
+                        </div>
+                    </div>
+
+                    <!-- FUEL -->
+                    <div class="input-group">
+                        <i class="fa fa-gas-pump"></i>
+                        <select name="fuel">
+                            <option value="">Select Fuel Type</option>
+                            <option value="1">Petrol</option>
+                            <option value="2">Diesel</option>
+                            <option value="3">Electric</option>
+                        </select>
+                    </div>
+
+                    <!-- TRANSMISSION -->
+                    <div class="input-group">
+                        <i class="fa fa-cogs"></i>
+                        <select name="transmission">
+                            <option value="">Select Transmission</option>
+                            <option value="1">Manual</option>
+                            <option value="2">Automatic</option>
+                        </select>
+                    </div>
+
+                    <!-- COLOR -->
+                    <div class="input-group">
+                        <i class="fa fa-palette"></i>
+                        <input type="text" name="colour" placeholder="Enter Colour">
+                    </div>
+
+                    <!-- SORT -->
+                    <div class="input-group">
+                        <i class="fa fa-sort"></i>
+                        <select name="sort">
+                            <option value="">Sort By</option>
+                            <option value="low_to_high">Price: Low to High</option>
+                            <option value="high_to_low">Price: High to Low</option>
+                        </select>
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button type="submit" class="web-btn">
+                        Search Cars
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="web-right">
+            <img src="{{ url_for('static', filename='car.png') }}" class="web-car-image">
+        </div>
+
+    </div>
+
+</body>
+</html>

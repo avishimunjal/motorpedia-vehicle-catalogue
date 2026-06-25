@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MotorPedia - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="web-page">
+
+    <!-- HEADER -->
+    <div class="results-header">
+        <h1>
+            Available Cars 
+            <span class="count">({{ cars|length }} found)</span>
+        </h1>
+
+        <a href="/" class="back-link">← Back to Search</a>
+    </div>
+
+    <!-- GRID -->
+    <div class="results-grid">
+
+        {% for car in cars %}
+
+        <article class="car-card">
+
+            <!-- IMAGE -->
+            <div class="card-image">
+
+                {% if car.image_url %}
+                    <img src="{{ car.image_url }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='car.png') }}">
+                {% endif %}
+
+                <span class="year-badge">
+                    {{ car.make_year }}
+                </span>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="card-content">
+
+                <h3 class="car-name">
+                    {{ car.make or 'Car' }} {{ car.model or '' }}
+                </h3>
+
+                <p class="car-price">
+                    ₹ {{ car.car_price }}
+                </p>
+
+                <div class="specs-inline">
+                    <span class="spec-item">⛽ {{ car.fuel_type }}</span>
+                    <span class="spec-item">🛣️ {{ car.km_driven }} KM</span>
+                </div>
+
+                <a href="/car/{{ car.id }}">
+                    <button class="details-btn">View Details</button>
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

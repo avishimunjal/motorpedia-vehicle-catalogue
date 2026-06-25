@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Inspection Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- =====================================================
+     PAGE 1 : INSPECTION REPORT
+===================================================== -->
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="top-header">
+
+        <div class="header-title">
+            INSPECTION REPORT
+        </div>
+
+        <div class="header-info">
+            <strong>Report ID:</strong> {{ car.id }}
+            <br>
+            <strong>Date:</strong> {{ current_date }}
+        </div>
+
+        <div class="header-logo">
+            <img src="{{ url_for('static', filename='logo.png') }}">
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="report-container">
+
+        <div class="content">
+
+            <!-- LEFT : IMAGE -->
+            <div class="left">
+                {% if main_image %}
+                <img src="{{ main_image }}" class="main-img">
+                {% endif %}
+            </div>
+
+            <!-- RIGHT : DETAILS -->
+            <div class="right">
+
+                <h1>
+                    {{ car.make }}
+                    {{ car.model }}
+                    {{ car.variant }}
+                </h1>
+
+                <div class="price">
+                    ₹ {{ car.listing_price }}
+                </div>
+
+                <!-- ✅ ONLY ONE GRID -->
+                <div class="spec-grid">
+
+                    <div class="spec-card">
+                        <div class="spec-label">Dealership Name</div>
+                        <div class="spec-value">{{ car.dealership_name }}</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-label">Dealer Name</div>
+                        <div class="spec-value">{{ car.dealer_name }}</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-label">Make Year</div>
+                        <div class="spec-value">{{ car.make_year }}</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-label">Fuel Type</div>
+                        <div class="spec-value">{{ car.fuel_type }}</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-label">Transmission</div>
+                        <div class="spec-value">{{ car.transmission_type }}</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-label">KM Driven</div>
+                        <div class="spec-value">{{ car.km_driven }}</div>
+                    </div>
+
+                </div>
+
+                <!-- ✅ ONLY ONE TABLE -->
+                <table class="details-table">
+
+                    <tr>
+                        <td>Owner Type</td>
+                        <td>{{ car.owner_type }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Registration Number</td>
+                        <td>{{ car.reg_no }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Colour</td>
+                        <td>{{ car.colour }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Insurance Type</td>
+                        <td>{{ car.insurance_type }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Insurance Expiry</td>
+                        <td>{{ car.insurance_expiry }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        MotorPedia | www.themotorpedia.com
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PAGE 2 : VEHICLE IMAGES
+===================================================== -->
+
+<div class="page">
+
+    <div class="top-header">
+
+        <div class="header-title">
+            VEHICLE IMAGES
+        </div>
+
+        <div class="header-info">
+            {{ car.make }} {{ car.model }}
+        </div>
+
+        <div class="header-logo">
+            <img src="{{ url_for('static', filename='logo.png') }}">
+        </div>
+
+    </div>
+
+    <div class="gallery-title">
+        Vehicle Inspection Photographs
+    </div>
+
+    <div class="grid">
+
+        {% for img in gallery_images %}
+
+        <div class="image-card">
+            <img src="{{ img }}">
+            <div class="image-caption">
+                Vehicle Image
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="footer">
+        MotorPedia | www.themotorpedia.com
+    </div>
+
+</div>
+
+</body>
+</html>

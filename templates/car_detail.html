@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div style="background:#111; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;">
+        <h2>MotorPedia</h2>
+        <a href="/" style="color:white;">Back to Search</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div style="padding:30px; max-width:1000px; margin:auto;">
+
+        <h1>
+            {{ car.make }} {{ car.model }} {{ car.variant }}
+        </h1>
+
+        <h2 style="color:green;">
+            ₹ {{ car.listing_price }}
+        </h2>
+
+        <!-- MAIN IMAGE -->
+        {% if main_image %}
+        <div style="margin:20px 0;">
+            <img src="{{ main_image }}" style="width:100%; max-height:400px; object-fit:cover; border-radius:10px;">
+        </div>
+        {% endif %}
+
+        <!-- DETAILS -->
+        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+            <div><strong>Dealer Name:</strong> {{ car.dealer_name }}</div>
+            <div><strong>Dealership:</strong> {{ car.dealership_name }}</div>
+            <div><strong>Year:</strong> {{ car.make_year }}</div>
+            <div><strong>Fuel:</strong> {{ car.fuel_type }}</div>
+            <div><strong>Transmission:</strong> {{ car.transmission_type }}</div>
+            <div><strong>KM Driven:</strong> {{ car.km_driven }}</div>
+            <div><strong>Owner:</strong> {{ car.owner_type }}</div>
+            <div><strong>Colour:</strong> {{ car.colour }}</div>
+            <div><strong>Registration:</strong> {{ car.reg_no }}</div>
+            <div><strong>Insurance:</strong> {{ car.insurance_type }}</div>
+            <div><strong>Expiry:</strong> {{ car.insurance_expiry }}</div>
+
+        </div>
+
+        <!-- PDF BUTTON -->
+        <div style="margin-top:30px;">
+            <a href="/generate-pdf?car_id={{ car.id }}" target="_blank">
+                <button style="padding:12px 20px; background:black; color:white; border:none; font-size:16px;">
+                    Download PDF
+                </button>
+            </a>
+        </div>
+
+        <!-- GALLERY -->
+        {% if gallery_images %}
+        <h3 style="margin-top:40px;">More Images</h3>
+
+        <div style="display:flex; flex-wrap:wrap; gap:15px;">
+
+            {% for img in gallery_images %}
+            <img src="{{ img }}" style="width:200px; height:150px; object-fit:cover; border-radius:8px;">
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
